@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-label="EchoLens: signs converted into speech">
+<rect width="720" height="460" rx="24" fill="#14191f"/>
+<text x="48" y="73" font-family="Arial,sans-serif" font-size="38" font-weight="bold" fill="#ffffff">EchoLens</text>
+<text x="48" y="108" font-family="Arial,sans-serif" font-size="20" fill="#b9c5ce">Signs into speech</text>
+<rect x="48" y="152" width="210" height="142" rx="14" fill="#f0f0f0"/>
+<text x="153" y="197" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#374151">BUS ROUTE</text>
+<text x="153" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="60" font-weight="bold" fill="#14191f">131</text>
+<path d="M287 225h74m-16-16 20 16-20 16" fill="none" stroke="#89cff0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"><rect x="399" y="197" width="90" height="61" rx="23"/><rect x="520" y="197" width="90" height="61" rx="23"/><path d="M489 221q15-17 31 0m-121-13-16-30m227 30 16-30"/></g>
+<path d="M637 204q22 22 0 44m15-60q37 37 0 76" fill="none" stroke="#89cff0" stroke-width="6" stroke-linecap="round"/>
+<text x="48" y="377" font-family="Arial,sans-serif" font-size="22" fill="#ffffff">Affordable assistive vision</text>
+<text x="48" y="412" font-family="Arial,sans-serif" font-size="18" fill="#b9c5ce">Real-time sign reading • Raspberry Pi</text>
+</svg>
