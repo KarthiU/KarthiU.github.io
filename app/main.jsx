@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import emailjs from '@emailjs/browser';
 import { capstoneImage, portrait, resume, professionalExperiences, designTeams, projects } from './data';
 import SpaceScene from './SpaceScene';
+import githubIcon from '../assets/github-3b4e1609.png';
+import linkedinIcon from '../assets/linkedin-a0c7b1d8.png';
 import './styles.css';
 
 const navigation = ['About', 'Experience', 'Projects', 'Contact'];
@@ -12,6 +14,12 @@ const socialLinks = [
   ['LinkedIn', 'https://www.linkedin.com/in/karthiganu2004'],
   ['Instagram', 'https://www.instagram.com/karthigan_u/'],
 ];
+const socialIcons = { GitHub: githubIcon, LinkedIn: linkedinIcon };
+
+function SocialLink({ name, url }) {
+  const icon = socialIcons[name];
+  return <a className={icon ? 'social-icon-link' : undefined} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}>{icon ? <span className="social-icon" aria-hidden="true" style={{ maskImage: `url("${icon}")`, WebkitMaskImage: `url("${icon}")` }} /> : name}</a>;
+}
 
 function ThemeIcon({ dark }) {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -144,7 +152,7 @@ function Contact() {
   };
   return <section id="contact" className="section">
     <div className="container contact-grid">
-      <div><SectionHeading>Let's connect</SectionHeading><a className="email-link" href={`mailto:${email}`}>{email}</a><div className="social-links">{socialLinks.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
+      <div><SectionHeading>Let's connect</SectionHeading><a className="email-link" href={`mailto:${email}`}>{email}</a><div className="social-links">{socialLinks.map(([name,url]) => <SocialLink key={name} name={name} url={url} />)}</div></div>
       <form onSubmit={submit} className="contact-form">
         <div className="form-row"><label>Name<input name="name" autoComplete="name" required maxLength="100" placeholder="Your name" /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength="200" placeholder="you@example.com" /></label></div>
         <label>Message<textarea name="message" rows="4" required maxLength="5000" placeholder="What are you working on?" /></label>
@@ -157,7 +165,7 @@ function Contact() {
 function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">
     <section id="home" className="hero container">
-      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Helping build the future.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
+      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Helping build the future.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <SocialLink key={name} name={name} url={url} />)}</div></div>
       <SpaceScene />
     </section>
     <section id="about" className="about-section container section">

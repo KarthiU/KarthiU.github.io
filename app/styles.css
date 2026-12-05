@@ -57,3 +57,7 @@
 .experience-initials{background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:650;letter-spacing:.02em}
 
 .about-heading-end{white-space:nowrap}
+.hero-links,.social-links{gap:10px;align-items:center}
+.social-icon-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--muted)}
+.social-icon-link:hover{background:var(--accent-soft)}
+.social-icon{display:block;width:28px;height:28px;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
