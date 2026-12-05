@@ -9,6 +9,8 @@ import './styles.css';
 
 const navigation = ['About', 'Experience', 'Projects', 'Contact'];
 const email = 'karthigan2004.work@gmail.com';
+const capstoneWebsite = 'https://uwhom-e.github.io/';
+const capstoneGitHub = 'https://github.com/uwhom-e';
 const socialLinks = [
   ['GitHub', 'https://github.com/KarthiU'],
   ['LinkedIn', 'https://www.linkedin.com/in/karthiganu2004'],
@@ -16,9 +18,9 @@ const socialLinks = [
 ];
 const socialIcons = { GitHub: githubIcon, LinkedIn: linkedinIcon };
 
-function SocialLink({ name, url }) {
+function SocialLink({ name, url, label = name }) {
   const icon = socialIcons[name];
-  return <a className={icon ? 'social-icon-link' : undefined} href={url} target="_blank" rel="noreferrer" aria-label={name} title={name}>{icon ? <span className="social-icon" aria-hidden="true" style={{ maskImage: `url("${icon}")`, WebkitMaskImage: `url("${icon}")` }} /> : name}</a>;
+  return <a className={icon ? 'social-icon-link' : undefined} href={url} target="_blank" rel="noreferrer" aria-label={label} title={label}>{icon ? <span className="social-icon" aria-hidden="true" style={{ maskImage: `url("${icon}")`, WebkitMaskImage: `url("${icon}")` }} /> : name}</a>;
 }
 
 function ThemeIcon({ dark }) {
@@ -112,14 +114,15 @@ function Projects() {
     <div className="container">
       <SectionHeading>Projects</SectionHeading>
       <article className="featured-project">
-        <div className="capstone-visual"><img src={capstoneImage} alt="Concept illustration of two mobile robot arms carrying a couch together" width="450" height="424" loading="lazy" /><span className="image-caption">Cooperative manipulation · Concept visual</span></div>
+        <a className="capstone-visual" href={capstoneWebsite} target="_blank" rel="noreferrer" aria-label="Visit the HOM-E project website"><img src={capstoneImage} alt="Concept illustration of two mobile robot arms carrying a couch together" width="450" height="424" loading="lazy" /><span className="image-caption">Cooperative manipulation · Concept visual</span></a>
         <div className="featured-content">
           <p className="eyebrow"><span className="status-label">Capstone · In development</span></p>
-          <h3>HOM-E</h3>
+          <h3><a href={capstoneWebsite} target="_blank" rel="noreferrer">HOM-E</a></h3>
           <p className="project-subtitle">Hands-On Mobile Ensemble</p>
           <p>Developing a team of low-cost mobile manipulators that work together to carry and handle objects beyond a single robot’s reach.</p>
           <p className="featured-secondary">Combining onboard perception, coordinated motion, and task-graph execution with recovery when an action fails.</p>
           <ul className="tags" aria-label="Capstone topics"><li>Multi-robot systems</li><li>Motion planning</li><li>Task orchestration</li></ul>
+          <div className="capstone-links"><a className="project-link" href={capstoneWebsite} target="_blank" rel="noreferrer">Project website <span aria-hidden="true">↗</span></a><SocialLink name="GitHub" url={capstoneGitHub} label="UW HOM-E on GitHub" /></div>
           <details className="project-details"><summary>Explore the project <span aria-hidden="true">+</span></summary><div><p>Waterloo Mechatronics capstone, MTE 481. Independent mobile arms coordinate shared manipulation without a fixed two-arm body or external motion capture.</p><ul><li>Onboard sensing for robot, object, and obstacle awareness.</li><li>Shared object trajectories and compliant control for cooperative transport.</li><li>Dependency-aware task graphs with bounded local repair to preserve valid work after failures.</li></ul><p className="detail-note">The image illustrates the concept; it is not a photograph of the current prototype.</p></div></details>
         </div>
       </article>
