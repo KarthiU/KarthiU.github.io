@@ -1,6 +1,15 @@
 import capstoneImage from '../assets/home-capstone.png';
 import portrait from '../assets/robotics-team.png';
 import resume from '../assets/Karthigan-Uthayan-Resume.pdf';
+import sickkidsIcon from '../assets/brands/sickkids.png';
+import shopifyIcon from '../assets/brands/shopify.svg';
+import siemensIcon from '../assets/brands/siemens.png';
+import titaniumIcon from '../assets/brands/titanium.jpg';
+import assetfloIcon from '../assets/brands/assetflo.png';
+import roboSoccerIcon from '../assets/uwrobosoccer-bef17f25.png';
+import wataiIcon from '../assets/watai-60060075.jpg';
+import wargIcon from '../assets/brands/warg.png';
+import orbitalIcon from '../assets/brands/uw-orbital.png';
 import projectImage0 from '../assets/g1-pick-and-place.jpg';
 import projectImage1 from '../assets/soccer_env-6ccbb14e.png';
 import projectImage2 from '../assets/roomMapExample-3a5162a2.png';
@@ -18,6 +27,7 @@ export { capstoneImage, portrait, resume };
 export const professionalExperiences = [
   {
     "company": "The Hospital for Sick Children (SickKids)",
+    "icon": sickkidsIcon,
     "title": "Humanoid Robotics AI Research Intern",
     "date": "May 2026 - Sep 2026",
     "description": "Developed perception and manipulation systems for a G1 humanoid, connecting depth sensing, object pose estimation, and learned grasping policies.",
@@ -25,6 +35,7 @@ export const professionalExperiences = [
   },
   {
     "company": "Shopify",
+    "icon": shopifyIcon,
     "title": "Applied Machine Learning Engineering Intern",
     "date": "Jan 2026 - Apr 2026",
     "description": "Built tools for Sidekick to generate, navigate, and evaluate apps, with a focus on reliable AI behavior.",
@@ -32,6 +43,7 @@ export const professionalExperiences = [
   },
   {
     "company": "CliniScripts",
+    "initials": "CS",
     "title": "Software/AI Developer Intern",
     "date": "May 2025 - Aug 2025",
     "description": "Built multimodal inference and recommendation pipelines for multilingual clinical notes and decision support.",
@@ -39,6 +51,7 @@ export const professionalExperiences = [
   },
   {
     "company": "Siemens-Enlighted",
+    "icon": siemensIcon,
     "title": "Software/Machine Learning Developer",
     "date": "Sep 2024 - Dec 2024",
     "description": "Developed motion and occupancy prediction models for sensor-driven building automation and energy efficiency.",
@@ -46,6 +59,7 @@ export const professionalExperiences = [
   },
   {
     "company": "titanium.agency",
+    "icon": titaniumIcon,
     "title": "Software Engineering Intern",
     "date": "Jan 2024 - Apr 2024",
     "description": "Built ETL pipelines and frontend tools to keep data synchronized across workflows.",
@@ -53,6 +67,7 @@ export const professionalExperiences = [
   },
   {
     "company": "AssetFlo Inc",
+    "icon": assetfloIcon,
     "title": "Software Engineering Intern",
     "date": "May 2023 - Aug 2023",
     "description": "Built firmware, software, and machine-learning components for connected IoT devices.",
@@ -62,6 +77,7 @@ export const professionalExperiences = [
 export const designTeams = [
   {
     "company": "UW RoboSoccer",
+    "icon": roboSoccerIcon,
     "title": "Co-Founder and AI/ML Lead",
     "date": "Sep 2024 - Aug 2025",
     "description": "Co-founded a team developing autonomous bipedal soccer robots with reinforcement learning and control algorithms.",
@@ -69,6 +85,7 @@ export const designTeams = [
   },
   {
     "company": "WAT.ai",
+    "icon": wataiIcon,
     "title": "Machine Learning Developer",
     "date": "Sep 2023 - Jan 2024",
     "description": "Developed a trading agent combining reinforcement learning, time-series prediction, and sentiment models.",
@@ -76,6 +93,7 @@ export const designTeams = [
   },
   {
     "company": "WARG (Waterloo Aerial Robotics Group)",
+    "icon": wargIcon,
     "title": "Autonomy Airside Software Developer",
     "date": "Jan 2023 - Jan 2024",
     "description": "Developed profiling tools and researched 3D vision and LiDAR for drone localization and landing detection.",
@@ -83,6 +101,7 @@ export const designTeams = [
   },
   {
     "company": "UW Orbital",
+    "icon": orbitalIcon,
     "title": "Attitude Determination & Control Systems",
     "date": "Sep 2022 - Jan 2023",
     "description": "Designed and built a magnetorquer for satellite attitude control.",

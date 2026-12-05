@@ -76,7 +76,7 @@ function ExperienceList({ items, id, initialCount, earlierLabel }) {
     <div className="timeline" id={id}>
       {visible.map(item => <article className="experience-row" key={item.company}>
         <div className="experience-date">{item.date}</div>
-        <div className="experience-content"><h3>{item.link ? <a href={item.link} target="_blank" rel="noreferrer">{item.company}</a> : item.company}</h3><p className="role">{item.title}</p><p className="description">{item.description}</p></div>
+        <div className="experience-content"><div className="experience-heading"><span className={`experience-icon${item.icon ? '' : ' experience-initials'}`} aria-hidden="true">{item.icon ? <img src={item.icon} alt="" width="32" height="32" loading="lazy" /> : item.initials}</span><div><h3>{item.link ? <a href={item.link} target="_blank" rel="noreferrer">{item.company}</a> : item.company}</h3><p className="role">{item.title}</p></div></div><p className="description">{item.description}</p></div>
       </article>)}
     </div>
     {items.length > initialCount && <button className="text-button disclosure-button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : `${earlierLabel} (${items.length - initialCount})`}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
@@ -139,7 +139,7 @@ function Contact() {
       form.reset(); setStatus('success');
     } catch { setStatus('error'); }
   };
-  return <section id="contact" className="section section-tinted">
+  return <section id="contact" className="section">
     <div className="container contact-grid">
       <div><SectionHeading eyebrow="Get in touch">Let's connect</SectionHeading><p className="contact-intro">Working on robotics, autonomy, or embodied AI? I’d love to hear about it.</p><a className="email-link" href={`mailto:${email}`}>{email}</a><div className="social-links">{socialLinks.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
       <form onSubmit={submit} className="contact-form">
@@ -154,19 +154,14 @@ function Contact() {
 function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">
     <section id="home" className="hero container">
-      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Building robots that perceive,<br className="desktop-break" /> learn, and work together.</p><p className="hero-description">Robotics, machine learning, and the systems that connect intelligence to the physical world.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}<span className="hero-divider" aria-hidden="true" /><span>Perception · Learning · Control</span></div></div>
+      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Building robots that perceive,<br className="desktop-break" /> learn, and work together.</p><p className="hero-description">Robotics, machine learning, and the systems that connect intelligence to the physical world.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
       <SpaceScene />
     </section>
     <section id="about" className="about-section container section">
       <figure className="about-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" loading="lazy" /></figure>
-      <div className="about-intro"><p className="eyebrow">Introduction</p><h2>Hey, here’s a bit <br />about me<span className="accent">.</span></h2><div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, fascinated by how things work. My main interests lie where <strong>robotics and software</strong> meet, especially AI and machine learning for robots.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div></div>
+      <div className="about-intro"><p className="eyebrow">Introduction</p><h2><span className="wave" aria-hidden="true">👋</span> Hey, here’s a bit <br /><span className="about-heading-end">about me<span className="accent">.</span></span></h2><div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, graduating in <strong>summer 2027</strong>. I’m fascinated by how things work, especially where <strong>robotics and software</strong> meet through AI and machine learning.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div></div>
     </section>
     <Experience /><Projects />
-    <section id="technology" className="section container"><SectionHeading eyebrow="Tools I work with">Technology</SectionHeading><div className="technology-grid">{[
-      ['Robotics & simulation', ['ROS', 'MuJoCo', 'Isaac Sim', 'Isaac Lab', 'OpenCV', 'YOLO']],
-      ['Learning & computation', ['Python', 'C++', 'C', 'PyTorch', 'JAX', 'TensorFlow', 'NumPy']],
-      ['Systems & software', ['Linux', 'Docker', 'Git', 'AWS', 'GCP', 'React', 'Ruby on Rails']],
-    ].map(([title,items]) => <div className="technology-group" key={title}><h3>{title}</h3><ul>{items.map(item => <li key={item}>{item}</li>)}</ul></div>)}</div></section>
     <Contact />
   </main><footer className="container site-footer"><p>© {new Date().getFullYear()} Karthigan Uthayan</p><div className="footer-links"><details className="scene-credit"><summary>Artwork credit</summary><p>Adapted from <a href="https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60" target="_blank" rel="noreferrer">“space boi”</a> by <a href="https://sketchfab.com/silvercrow101" target="_blank" rel="noreferrer">silvercrow101</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. Colors and presentation adapted.</p></details><a href="#home">Back to top</a></div></footer></>;
 }

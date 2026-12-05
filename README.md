@@ -21,6 +21,8 @@ The editable application is in `app/`:
 
 Images are imported from `assets/`. The supplied group photo accompanies the About section; the hero contains only the introduction and standalone 3D artwork. The capstone thumbnail is the supplied concept illustration, identified as such on the page. HOM-E is presented as in development.
 
+Experience rows reuse the original company and student-team icons, including images recovered from the old bundle into `assets/brands/`. CliniScripts uses an initials badge. About includes the summer 2027 graduation date; technology topics remain in project tags rather than a separate section.
+
 The résumé links in the header and hero use `assets/Karthigan-Uthayan-Resume.pdf`, the December 2026 robotics version. Replace that file and rebuild to update the downloadable résumé.
 
 ## Build and deploy
