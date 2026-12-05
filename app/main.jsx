@@ -25,7 +25,7 @@ function Header() {
   const menuButton = useRef(null);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111719' : '#f8fafb';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#211f19' : '#f4efe4';
   }, [theme]);
   useEffect(() => {
     const preference = matchMedia('(prefers-color-scheme: dark)');

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8fafb" />
+    <meta name="theme-color" content="#f4efe4" />
     <meta name="description" content="Karthigan Uthayan — Mechatronics at Waterloo. Robotics, perception, and learning-based control. Explore my experience and selected projects." />
     <meta property="og:title" content="Karthigan Uthayan | Robotics & Mechatronics" />
     <meta property="og:description" content="Building robots that perceive, learn, and work together." />
@@ -19,7 +19,7 @@
         try { theme = localStorage.getItem('portfolio-theme'); } catch {}
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111719' : '#f8fafb';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#211f19' : '#f4efe4';
       })();
     </script>
   </head>
