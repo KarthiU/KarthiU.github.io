@@ -65,8 +65,8 @@ function Header() {
   </header>;
 }
 
-function SectionHeading({ eyebrow, children, note }) {
-  return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{children}<span className="accent">.</span></h2></div>{note && <p className="section-note">{note}</p>}</div>;
+function SectionHeading({ children }) {
+  return <div className="section-heading"><h2>{children}<span className="accent">.</span></h2></div>;
 }
 
 function ExperienceList({ items, id, initialCount, earlierLabel }) {
@@ -85,14 +85,14 @@ function ExperienceList({ items, id, initialCount, earlierLabel }) {
 
 function Experience() {
   return <section id="experience" className="section container">
-    <SectionHeading eyebrow="Where I've worked" note="Industry & research.">Professional experience</SectionHeading>
+    <SectionHeading>Professional experience</SectionHeading>
     <ExperienceList items={professionalExperiences} id="professional-experience-list" initialCount={4} earlierLabel="View earlier roles" />
   </section>;
 }
 
 function DesignTeams() {
   return <section id="design-teams" className="section container design-team-experience">
-    <SectionHeading eyebrow="Beyond the workplace" note="Student teams & technical leadership.">Design teams</SectionHeading>
+    <SectionHeading>Design teams</SectionHeading>
     <ExperienceList items={designTeams} id="design-team-list" initialCount={2} earlierLabel="View earlier teams" />
   </section>;
 }
@@ -102,7 +102,7 @@ function Projects() {
   const visible = expanded ? projects : projects.slice(0, 3);
   return <section id="projects" className="section section-tinted">
     <div className="container">
-      <SectionHeading eyebrow="Selected work" note="From sensing the world to acting in it.">Projects</SectionHeading>
+      <SectionHeading>Projects</SectionHeading>
       <article className="featured-project">
         <div className="capstone-visual"><img src={capstoneImage} alt="Concept illustration of two mobile robot arms carrying a couch together" width="450" height="424" loading="lazy" /><span className="image-caption">Cooperative manipulation · Concept visual</span></div>
         <div className="featured-content">
@@ -121,7 +121,7 @@ function Projects() {
           <div className="project-body"><h3>{project.name}</h3><p>{project.description}</p><ul className="tags" aria-label={`${project.name} topics`}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>{project.link && <a className="project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={`View ${project.name} code on GitHub`}>View code <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 3 8 17" /></svg></a>}</div>
         </article>)}
       </div>
-      <div className="project-controls"><button className="button button-secondary" aria-expanded={expanded} aria-controls="project-list" onClick={() => setExpanded(!expanded)}>{expanded ? 'Show selected projects' : `View all projects (${projects.length + 1})`}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button><p>{expanded ? 'A collection of robotics, perception, and software work.' : 'More robotics builds, vision experiments, and software projects.'}</p></div>
+      <div className="project-controls"><button className="button button-secondary" aria-expanded={expanded} aria-controls="project-list" onClick={() => setExpanded(!expanded)}>{expanded ? 'Show selected projects' : `View all projects (${projects.length + 1})`}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button></div>
     </div>
   </section>;
 }
@@ -144,7 +144,7 @@ function Contact() {
   };
   return <section id="contact" className="section">
     <div className="container contact-grid">
-      <div><SectionHeading eyebrow="Get in touch">Let's connect</SectionHeading><p className="contact-intro">Working on robotics, autonomy, or embodied AI? I’d love to hear about it.</p><a className="email-link" href={`mailto:${email}`}>{email}</a><div className="social-links">{socialLinks.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
+      <div><SectionHeading>Let's connect</SectionHeading><a className="email-link" href={`mailto:${email}`}>{email}</a><div className="social-links">{socialLinks.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</div></div>
       <form onSubmit={submit} className="contact-form">
         <div className="form-row"><label>Name<input name="name" autoComplete="name" required maxLength="100" placeholder="Your name" /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength="200" placeholder="you@example.com" /></label></div>
         <label>Message<textarea name="message" rows="4" required maxLength="5000" placeholder="What are you working on?" /></label>
@@ -162,7 +162,7 @@ function App() {
     </section>
     <section id="about" className="about-section container section">
       <figure className="about-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" loading="lazy" /></figure>
-      <div className="about-intro"><p className="eyebrow">Introduction</p><h2><span className="wave" aria-hidden="true">👋</span> Hey, here’s a bit <br /><span className="about-heading-end">about me<span className="accent">.</span></span></h2><div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, graduating in <strong>summer 2027</strong>. I’m fascinated by how things work, especially where <strong>robotics and software</strong> meet through AI and machine learning.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div></div>
+      <div className="about-intro"><h2><span className="wave" aria-hidden="true">👋</span> Hey, here’s a bit <br /><span className="about-heading-end">about me<span className="accent">.</span></span></h2><div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, graduating in <strong>summer 2027</strong>. I’m fascinated by how things work, especially where <strong>robotics and software</strong> meet through AI and machine learning.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div></div>
     </section>
     <Experience /><Projects /><DesignTeams />
     <Contact />
