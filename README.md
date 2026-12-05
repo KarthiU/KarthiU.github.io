@@ -17,6 +17,7 @@ The editable application is in `app/`:
 - `data.js`: concise project and experience descriptions.
 - `styles.css`: responsive layout and light/dark color tokens.
 - `index.html`: metadata and early theme initialization.
+- `SpaceScene.jsx` and `space-renderer.js`: the original space scene, recolored for each theme and loaded separately after the page renders.
 
 Images are imported from `assets/`. The capstone thumbnail is the supplied concept illustration, identified as such on the page. HOM-E is presented as in development.
 
@@ -34,7 +35,9 @@ git commit -m "Update portfolio"
 git push origin HEAD:master
 ```
 
-The packaging script retains previous generated assets for visitors who still have cached HTML. Legacy assets and 3D resources are also retained, but the redesigned page does not load the old animation runtime.
+The packaging script retains previous generated assets for visitors who still have cached HTML. The original `space/scene.gltf` and its binary are imported into a separate Three.js module; the old animation runtime is not loaded. The canvas pauses when offscreen or in a hidden tab, respects reduced-motion preferences, and supports pointer dragging, arrow-key rotation, pause/play, and reset. A static fallback keeps the page usable if WebGL is unavailable.
+
+The space artwork is adapted from [space boi](https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60) by [silvercrow101](https://sketchfab.com/silvercrow101), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Colors and presentation are modified; the original license is retained in `space/license.txt` and credit is accessible beneath the scene.
 
 ## Contact and theme
 

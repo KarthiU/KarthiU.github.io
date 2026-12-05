@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import emailjs from '@emailjs/browser';
 import { capstoneImage, portrait, experiences, projects } from './data';
+import SpaceScene from './SpaceScene';
 import './styles.css';
 
 const navigation = ['About', 'Experience', 'Projects', 'Contact'];
@@ -143,11 +144,12 @@ function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">
     <section id="home" className="hero container">
       <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Building robots that perceive,<br className="desktop-break" /> learn, and work together.</p><p className="hero-description">Robotics, machine learning, and the systems that connect intelligence to the physical world.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href="#contact">Get in touch</a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}<span className="hero-divider" aria-hidden="true" /><span>Perception · Learning · Control</span></div></div>
-      <figure className="hero-portrait"><img src={portrait} alt="Karthigan beside a humanoid robot at a robotics demonstration" width="1280" height="871" fetchPriority="high" /><figcaption><span>Intelligence, in the real world.</span><span>Robotics & mechatronics</span></figcaption></figure>
+      <figure className="hero-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" fetchPriority="high" /><figcaption><span>Good robots start with good people.</span><span>Robotics & mechatronics</span></figcaption></figure>
+      <SpaceScene />
     </section>
     <section id="about" className="about-section container section">
-      <div><p className="eyebrow">A little about me</p><h2>Curiosity meets <br />engineering<span className="accent">.</span></h2></div>
-      <div className="about-copy"><p>I’m Karthigan Uthayan, a Mechatronics Engineering student at the University of Waterloo. I build at the intersection of <strong>robotics, perception, and machine learning</strong>.</p><p>My work spans humanoid manipulation, autonomous robot soccer, and cooperative mobile robots. I enjoy connecting algorithms to hardware—and making the whole system work.</p><div className="focus-areas"><span>Robot perception</span><span>Learning & control</span><span>Autonomous systems</span></div></div>
+      <div><p className="eyebrow">Introduction</p><h2>Hey, here’s a bit <br />about me<span className="accent">.</span></h2></div>
+      <div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, fascinated by how things work. My main interests lie where <strong>robotics and software</strong> meet, especially AI and machine learning for robots.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div>
     </section>
     <Experience /><Projects />
     <section id="technology" className="section container"><SectionHeading eyebrow="Tools I work with">Technology</SectionHeading><div className="technology-grid">{[

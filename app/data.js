@@ -1,5 +1,5 @@
 import capstoneImage from '../assets/home-capstone.png';
-import portrait from '../assets/karthigan-robotics.png';
+import portrait from '../assets/robotics-team.png';
 import projectImage0 from '../assets/g1-pick-and-place.jpg';
 import projectImage1 from '../assets/soccer_env-6ccbb14e.png';
 import projectImage2 from '../assets/roomMapExample-3a5162a2.png';
