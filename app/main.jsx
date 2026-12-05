@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import emailjs from '@emailjs/browser';
-import { capstoneImage, portrait, experiences, projects } from './data';
+import { capstoneImage, portrait, resume, professionalExperiences, designTeams, projects } from './data';
 import SpaceScene from './SpaceScene';
 import './styles.css';
 
@@ -55,6 +55,7 @@ function Header() {
       <a className="wordmark" href="#home" aria-label="Karthigan Uthayan, home" onClick={() => setMenuOpen(false)}><span className="monogram" aria-hidden="true">K<span>.</span></span><span>Karthigan <span className="surname">Uthayan</span></span></a>
       <nav id="main-navigation" aria-label="Main navigation" className={menuOpen ? 'navigation is-open' : 'navigation'} onKeyDown={e => { if (e.key === 'Escape') { setMenuOpen(false); menuButton.current?.focus(); } }}>
         {navigation.map(item => <a key={item} href={`#${item.toLowerCase()}`} aria-current={active === item.toLowerCase() ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{item}</a>)}
+        <a className="resume-nav" href={resume} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Résumé <span aria-hidden="true">↗</span></a>
       </nav>
       <div className="nav-actions">
         <button className="icon-button theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}><ThemeIcon dark={theme === 'dark'} /></button>
@@ -68,18 +69,28 @@ function SectionHeading({ eyebrow, children, note }) {
   return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{children}<span className="accent">.</span></h2></div>{note && <p className="section-note">{note}</p>}</div>;
 }
 
-function Experience() {
+function ExperienceList({ items, id, initialCount, earlierLabel }) {
   const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? experiences : experiences.slice(0, 4);
-  return <section id="experience" className="section container">
-    <SectionHeading eyebrow="Where I've worked" note="Research, industry, and student teams.">Experience</SectionHeading>
-    <div className="timeline" id="experience-list">
+  const visible = expanded ? items : items.slice(0, initialCount);
+  return <>
+    <div className="timeline" id={id}>
       {visible.map(item => <article className="experience-row" key={item.company}>
         <div className="experience-date">{item.date}</div>
         <div className="experience-content"><h3>{item.link ? <a href={item.link} target="_blank" rel="noreferrer">{item.company}</a> : item.company}</h3><p className="role">{item.title}</p><p className="description">{item.description}</p></div>
       </article>)}
     </div>
-    <button className="text-button disclosure-button" aria-expanded={expanded} aria-controls="experience-list" onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less experience' : `View earlier experience (${experiences.length - 4})`}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>
+    {items.length > initialCount && <button className="text-button disclosure-button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : `${earlierLabel} (${items.length - initialCount})`}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button>}
+  </>;
+}
+
+function Experience() {
+  return <section id="experience" className="section container">
+    <SectionHeading eyebrow="Where I've worked" note="Industry & research.">Professional experience</SectionHeading>
+    <ExperienceList items={professionalExperiences} id="professional-experience-list" initialCount={4} earlierLabel="View earlier roles" />
+    <div className="design-team-experience" id="design-teams">
+      <SectionHeading eyebrow="Beyond the workplace" note="Student teams & technical leadership.">Design teams</SectionHeading>
+      <ExperienceList items={designTeams} id="design-team-list" initialCount={2} earlierLabel="View earlier teams" />
+    </div>
   </section>;
 }
 
@@ -143,9 +154,8 @@ function Contact() {
 function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">
     <section id="home" className="hero container">
-      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Building robots that perceive,<br className="desktop-break" /> learn, and work together.</p><p className="hero-description">Robotics, machine learning, and the systems that connect intelligence to the physical world.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href="#contact">Get in touch</a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}<span className="hero-divider" aria-hidden="true" /><span>Perception · Learning · Control</span></div></div>
-      <figure className="hero-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" fetchPriority="high" /><figcaption><span>Good robots start with good people.</span><span>Robotics & mechatronics</span></figcaption></figure>
-      <SpaceScene />
+      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Building robots that perceive,<br className="desktop-break" /> learn, and work together.</p><p className="hero-description">Robotics, machine learning, and the systems that connect intelligence to the physical world.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}<span className="hero-divider" aria-hidden="true" /><span>Perception · Learning · Control</span></div></div>
+      <div className="hero-visual"><SpaceScene /><figure className="hero-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" fetchPriority="high" /></figure></div>
     </section>
     <section id="about" className="about-section container section">
       <div><p className="eyebrow">Introduction</p><h2>Hey, here’s a bit <br />about me<span className="accent">.</span></h2></div>

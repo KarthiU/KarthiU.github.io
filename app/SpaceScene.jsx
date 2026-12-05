@@ -52,9 +52,9 @@ export default function SpaceScene() {
         controller.current?.rotate(event.key === 'ArrowLeft' ? -1 : 1);
       }
     }} />
-    {status !== 'ready' && <div className="space-placeholder"><div className="orbit-placeholder" aria-hidden="true"><span /><i /></div><p role="status">{status === 'loading' ? 'A little space to explore…' : 'A little curiosity, a whole universe.'}</p></div>}
+    {status !== 'ready' && <div className="space-placeholder"><div className="orbit-placeholder" aria-hidden="true"><span /><i /></div><p role="status">{status === 'loading' ? 'Loading artwork…' : '3D preview unavailable'}</p></div>}
     <figcaption className="space-caption">
-      <div><span className="space-title">A little space to explore.</span><span className="space-hint">{status === 'ready' ? 'Drag to orbit' : 'From my original portfolio'}</span></div>
+      <span className="space-hint">{status === 'ready' ? 'Drag to rotate' : '3D artwork'}</span>
       <div className="space-actions">
         {status === 'ready' && <><button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Play scene rotation' : 'Pause scene rotation'}>{paused ? 'Play' : 'Pause'}</button><button type="button" onClick={() => controller.current?.reset()}>Reset view</button></>}
         <details className="scene-credit"><summary>Artwork credit</summary><p>Adapted from <a href="https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60" target="_blank" rel="noreferrer">“space boi”</a> by <a href="https://sketchfab.com/silvercrow101" target="_blank" rel="noreferrer">silvercrow101</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. Colors and presentation adapted.</p></details>

@@ -16,7 +16,8 @@ export async function createSpaceScene(host, { paused = false, onError }) {
   controls.enableZoom = false;
   controls.enablePan = false;
   controls.enableDamping = false;
-  controls.autoRotateSpeed = 0.32;
+  // Match the original OrbitControls spin: one orbit every 30 seconds.
+  controls.autoRotateSpeed = 2;
   controls.minPolarAngle = 0.9;
   controls.maxPolarAngle = 1.48;
   const materials = new Map();
@@ -50,6 +51,8 @@ export async function createSpaceScene(host, { paused = false, onError }) {
     if (!width || !height) return;
     renderer.setSize(width, height);
     camera.aspect = width / height;
+    // Preserve room for the outer rings on narrower mobile canvases.
+    camera.fov = 2 * Math.atan(Math.tan(17 * Math.PI / 180) * Math.max(1, 1.6 / camera.aspect)) * 180 / Math.PI;
     camera.updateProjectionMatrix();
     draw();
   }

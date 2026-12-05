@@ -1,5 +1,6 @@
 import capstoneImage from '../assets/home-capstone.png';
 import portrait from '../assets/robotics-team.png';
+import resume from '../assets/Karthigan-Uthayan-Resume.pdf';
 import projectImage0 from '../assets/g1-pick-and-place.jpg';
 import projectImage1 from '../assets/soccer_env-6ccbb14e.png';
 import projectImage2 from '../assets/roomMapExample-3a5162a2.png';
@@ -13,8 +14,8 @@ import projectImage9 from '../assets/handgame-db7ca98d.png';
 import projectImage10 from '../assets/stock-a1f9a7a9.jpg';
 import projectImage11 from '../assets/sortingalgo-6ac52a8d.jpg';
 
-export { capstoneImage, portrait };
-export const experiences = [
+export { capstoneImage, portrait, resume };
+export const professionalExperiences = [
   {
     "company": "The Hospital for Sick Children (SickKids)",
     "title": "Humanoid Robotics AI Research Intern",
@@ -23,18 +24,18 @@ export const experiences = [
     "link": "https://www.sickkids.ca/"
   },
   {
-    "company": "UW RoboSoccer",
-    "title": "Co-Founder and AI/ML Lead",
-    "date": "Aug 2024 - Present",
-    "description": "Co-founded a team developing autonomous bipedal soccer robots with reinforcement learning and control algorithms.",
-    "link": null
-  },
-  {
     "company": "Shopify",
     "title": "Applied Machine Learning Engineering Intern",
     "date": "Jan 2026 - Apr 2026",
     "description": "Built tools for Sidekick to generate, navigate, and evaluate apps, with a focus on reliable AI behavior.",
     "link": "https://www.shopify.com/"
+  },
+  {
+    "company": "CliniScripts",
+    "title": "Software/AI Developer Intern",
+    "date": "May 2025 - Aug 2025",
+    "description": "Built multimodal inference and recommendation pipelines for multilingual clinical notes and decision support.",
+    "link": null
   },
   {
     "company": "Siemens-Enlighted",
@@ -51,17 +52,26 @@ export const experiences = [
     "link": null
   },
   {
-    "company": "WAT.ai",
-    "title": "Machine Learning Developer",
-    "date": "Sep 2023 - Present",
-    "description": "Developed a trading agent combining reinforcement learning, time-series prediction, and sentiment models.",
-    "link": null
-  },
-  {
     "company": "AssetFlo Inc",
     "title": "Software Engineering Intern",
     "date": "May 2023 - Aug 2023",
     "description": "Built firmware, software, and machine-learning components for connected IoT devices.",
+    "link": null
+  }
+];
+export const designTeams = [
+  {
+    "company": "UW RoboSoccer",
+    "title": "Co-Founder and AI/ML Lead",
+    "date": "Sep 2024 - Aug 2025",
+    "description": "Co-founded a team developing autonomous bipedal soccer robots with reinforcement learning and control algorithms.",
+    "link": null
+  },
+  {
+    "company": "WAT.ai",
+    "title": "Machine Learning Developer",
+    "date": "Sep 2023 - Jan 2024",
+    "description": "Developed a trading agent combining reinforcement learning, time-series prediction, and sentiment models.",
     "link": null
   },
   {
