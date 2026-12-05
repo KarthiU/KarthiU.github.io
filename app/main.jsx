@@ -87,10 +87,13 @@ function Experience() {
   return <section id="experience" className="section container">
     <SectionHeading eyebrow="Where I've worked" note="Industry & research.">Professional experience</SectionHeading>
     <ExperienceList items={professionalExperiences} id="professional-experience-list" initialCount={4} earlierLabel="View earlier roles" />
-    <div className="design-team-experience" id="design-teams">
-      <SectionHeading eyebrow="Beyond the workplace" note="Student teams & technical leadership.">Design teams</SectionHeading>
-      <ExperienceList items={designTeams} id="design-team-list" initialCount={2} earlierLabel="View earlier teams" />
-    </div>
+  </section>;
+}
+
+function DesignTeams() {
+  return <section id="design-teams" className="section container design-team-experience">
+    <SectionHeading eyebrow="Beyond the workplace" note="Student teams & technical leadership.">Design teams</SectionHeading>
+    <ExperienceList items={designTeams} id="design-team-list" initialCount={2} earlierLabel="View earlier teams" />
   </section>;
 }
 
@@ -161,7 +164,7 @@ function App() {
       <figure className="about-portrait"><img src={portrait} alt="A robotics team gathered on wooden steps with a humanoid robot" width="627" height="468" loading="lazy" /></figure>
       <div className="about-intro"><p className="eyebrow">Introduction</p><h2><span className="wave" aria-hidden="true">👋</span> Hey, here’s a bit <br /><span className="about-heading-end">about me<span className="accent">.</span></span></h2><div className="about-copy"><p>I’m an ambitious <strong>Mechatronics Engineering student at the University of Waterloo</strong>, graduating in <strong>summer 2027</strong>. I’m fascinated by how things work, especially where <strong>robotics and software</strong> meet through AI and machine learning.</p><p>I’m always looking for a new challenge and a chance to learn and grow. If something here sparks your interest, <a href="#contact">I’d love to connect.</a></p></div></div>
     </section>
-    <Experience /><Projects />
+    <Experience /><Projects /><DesignTeams />
     <Contact />
   </main><footer className="container site-footer"><p>© {new Date().getFullYear()} Karthigan Uthayan</p><div className="footer-links"><details className="scene-credit"><summary>Artwork credit</summary><p>Adapted from <a href="https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60" target="_blank" rel="noreferrer">“space boi”</a> by <a href="https://sketchfab.com/silvercrow101" target="_blank" rel="noreferrer">silvercrow101</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. Colors and presentation adapted.</p></details><a href="#home">Back to top</a></div></footer></>;
 }
