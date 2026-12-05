@@ -1,15 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Karthigan | Portfolio</title>
-    <script type="module" crossorigin src="/assets/application.js"></script>
-    <link rel="stylesheet" href="/assets/styles.css">
+    <meta name="theme-color" content="#f8fafb" />
+    <meta name="description" content="Karthigan Uthayan — Mechatronics at Waterloo. Robotics, perception, and learning-based control. Explore my experience and selected projects." />
+    <meta property="og:title" content="Karthigan Uthayan | Robotics & Mechatronics" />
+    <meta property="og:description" content="Building robots that perceive, learn, and work together." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://karthiu.github.io/" />
+    <meta property="og:image" content="https://karthiu.github.io/assets/karthigan-robotics.png" />
+    <link rel="canonical" href="https://karthiu.github.io/" />
+    <link rel="icon" type="image/png" href="/assets/portfolio/logo-DgviL49_.png" />
+    <title>Karthigan Uthayan | Robotics & Mechatronics</title>
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111719' : '#f8fafb';
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/portfolio/index-1rOy3p4R.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/portfolio/index-D-RB66Gr.css">
   </head>
   <body>
     <div id="root"></div>
-    
+    <noscript>Please enable JavaScript to explore this portfolio. You can also reach me at karthigan2004.work@gmail.com.</noscript>
   </body>
 </html>
