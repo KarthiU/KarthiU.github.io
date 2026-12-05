@@ -19,7 +19,7 @@ The editable application is in `app/`:
 - `index.html`: metadata and early theme initialization.
 - `SpaceScene.jsx` and `space-renderer.js`: the original space scene, recolored for each theme and loaded separately after the page renders.
 
-Images are imported from `assets/`. The capstone thumbnail is the supplied concept illustration, identified as such on the page. HOM-E is presented as in development.
+Images are imported from `assets/`. The supplied group photo accompanies the About section; the hero contains only the introduction and standalone 3D artwork. The capstone thumbnail is the supplied concept illustration, identified as such on the page. HOM-E is presented as in development.
 
 The résumé links in the header and hero use `assets/Karthigan-Uthayan-Resume.pdf`, the December 2026 robotics version. Replace that file and rebuild to update the downloadable résumé.
 
@@ -37,9 +37,9 @@ git commit -m "Update portfolio"
 git push origin HEAD:master
 ```
 
-The packaging script retains previous generated assets for visitors who still have cached HTML. The original `space/scene.gltf` and its binary are imported into a separate Three.js module; the old animation runtime is not loaded. The transparent canvas sits within the hero and automatically completes one orbit every 30 seconds, matching the original animation. It pauses when offscreen or in a hidden tab, respects reduced-motion preferences, and supports pointer dragging, arrow-key rotation, pause/play, and reset. A static fallback keeps the page usable if WebGL is unavailable.
+The packaging script retains previous generated assets for visitors who still have cached HTML. The original `space/scene.gltf` and its binary are imported into a separate Three.js module; the old animation runtime is not loaded. The transparent canvas sits within the hero without visible labels or controls and automatically completes one orbit every 30 seconds, matching the original animation. It pauses when offscreen or in a hidden tab and respects reduced-motion preferences. Pointer dragging and keyboard controls remain available: arrows rotate, Space pauses or resumes, and Home resets. A static visual fallback keeps the page usable if WebGL is unavailable.
 
-The space artwork is adapted from [space boi](https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60) by [silvercrow101](https://sketchfab.com/silvercrow101), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Colors and presentation are modified; the original license is retained in `space/license.txt` and credit is accessible beneath the scene.
+The space artwork is adapted from [space boi](https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60) by [silvercrow101](https://sketchfab.com/silvercrow101), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Colors and presentation are modified; the original license is retained in `space/license.txt` and credit is accessible in the page footer.
 
 ## Contact and theme
 

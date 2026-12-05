@@ -23,7 +23,7 @@ export default function SpaceScene() {
         setStatus('ready');
       } catch { if (!disposed) setStatus('unavailable'); }
     };
-    // The page and header photo render before the optional 3D code is fetched.
+    // Render the introduction before fetching the optional 3D code.
     const timer = window.setTimeout(initialize, 250);
     return () => {
       disposed = true;
@@ -46,19 +46,18 @@ export default function SpaceScene() {
   }, []);
 
   return <figure className="space-scene" aria-label="Interactive space scene from my original portfolio">
-    <div ref={host} className="space-canvas" tabIndex={status === 'ready' ? 0 : -1} role="img" aria-label="A small figure surrounded by floating planets and orbit rings. Drag or use the left and right arrow keys to orbit." onKeyDown={event => {
+    <div ref={host} className="space-canvas" tabIndex={status === 'ready' ? 0 : -1} role="img" aria-label="A small figure surrounded by floating planets and orbit rings. Drag or use arrow keys to rotate. Press Space to pause or resume, or Home to reset." onKeyDown={event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         controller.current?.rotate(event.key === 'ArrowLeft' ? -1 : 1);
+      } else if (event.key === ' ') {
+        event.preventDefault();
+        setPaused(value => !value);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        controller.current?.reset();
       }
     }} />
-    {status !== 'ready' && <div className="space-placeholder"><div className="orbit-placeholder" aria-hidden="true"><span /><i /></div><p role="status">{status === 'loading' ? 'Loading artwork…' : '3D preview unavailable'}</p></div>}
-    <figcaption className="space-caption">
-      <span className="space-hint">{status === 'ready' ? 'Drag to rotate' : '3D artwork'}</span>
-      <div className="space-actions">
-        {status === 'ready' && <><button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? 'Play scene rotation' : 'Pause scene rotation'}>{paused ? 'Play' : 'Pause'}</button><button type="button" onClick={() => controller.current?.reset()}>Reset view</button></>}
-        <details className="scene-credit"><summary>Artwork credit</summary><p>Adapted from <a href="https://sketchfab.com/3d-models/space-boi-f6a8c6a6727b4f2cb020c8b50bb2ee60" target="_blank" rel="noreferrer">“space boi”</a> by <a href="https://sketchfab.com/silvercrow101" target="_blank" rel="noreferrer">silvercrow101</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. Colors and presentation adapted.</p></details>
-      </div>
-    </figcaption>
+    {status !== 'ready' && <div className="space-placeholder" aria-hidden="true"><div className="orbit-placeholder"><span /><i /></div></div>}
   </figure>;
 }
