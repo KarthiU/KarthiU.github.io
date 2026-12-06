@@ -168,7 +168,7 @@ function Contact() {
 function App() {
   return <><a className="skip-link" href="#main">Skip to content</a><Header /><main id="main">
     <section id="home" className="hero container">
-      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Helping build the future.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <SocialLink key={name} name={name} url={url} />)}</div></div>
+      <div className="hero-copy"><p className="eyebrow">Mechatronics at Waterloo · Class of 2027</p><h1>Hi, I’m<br /><span>Karthigan.</span></h1><p className="hero-lead">Helping build the future.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work</a><a className="button button-secondary" href={resume} target="_blank" rel="noreferrer">View résumé <span aria-hidden="true">↗</span></a></div><div className="hero-links">{socialLinks.slice(0,2).map(([name,url]) => <SocialLink key={name} name={name} url={url} />)}</div></div>
       <SpaceScene />
     </section>
     <section id="about" className="about-section container section">
